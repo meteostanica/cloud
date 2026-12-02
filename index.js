@@ -1,15 +1,10 @@
 import { Elysia } from 'elysia'
+import { CloudflareAdapter } from 'elysia/adapter/cloudflare-worker'
 
 import routes from './routes'
 
-new Elysia()
+new Elysia({
+	adapter: CloudflareAdapter 
+})
   .use(routes)
-  .get('/assets/*', async ({ params, status }) => {
-    const file = Bun.file(`./assets/${params["*"]}`)
-    if (!(await file.exists())) return status(404, "not found")
-
-    return file;
-  })
-  .listen({ hostname: process.env.HOSTNAME, port: process.env.PORT })
-
-console.log(`running on ${process.env.HOSTNAME}:${process.env.PORT}`)
+  .compile()
